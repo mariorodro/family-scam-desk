@@ -97,6 +97,7 @@ a:hover { color: var(--accent-hover); }
 
 /* Top bar: banner always visible, header sticks with it */
 .topbar {
+  position: -webkit-sticky;
   position: sticky;
   top: 0;
   z-index: 20;
@@ -247,7 +248,7 @@ a:hover { color: var(--accent-hover); }
   border: 6px solid #fff;
   background: #fff;
 }
-.hero-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; }
+.hero-photo img { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; }
 
 .mini-verdict {
   position: absolute;
@@ -575,7 +576,10 @@ a:hover { color: var(--accent-hover); }
 .privacy-grid { display: grid; gap: 28px; align-items: center; }
 .privacy-grid > * { min-width: 0; }
 .privacy-visual img {
+  display: block;
   width: 100%;
+  max-width: 100%;
+  height: auto;
   border-radius: 24px;
   border: 1px solid var(--border-warm);
   box-shadow: var(--shadow-md);
@@ -651,7 +655,10 @@ a:hover { color: var(--accent-hover); }
 .watch h3 { font-size: 24px; letter-spacing: -0.02em; }
 .watch-copy > p:not(.kicker) { margin-top: 10px; }
 .watch-visual img {
+  display: block;
   width: 100%;
+  max-width: 100%;
+  height: auto;
   border-radius: 18px;
   border: 1px solid var(--border-warm);
 }
@@ -847,3 +854,33 @@ a:hover { color: var(--accent-hover); }
   .header-cta { display: none; }
 }
 
+
+/* v3: icon and image sizing that survives slow, stale or missing CSS on iOS Safari.
+   Every inline <svg> also carries HTML width/height attributes, and every content <img>
+   carries an inline style, so nothing can blow up or stretch even without this file. */
+svg { flex-shrink: 0; -webkit-flex-shrink: 0; max-width: 100%; }
+svg.ico { width: 22px; height: 22px; }
+svg.brand-mark { width: 32px; height: 32px; }
+.eyebrow svg.ico { width: 18px; height: 18px; }
+.micro svg.ico { width: 20px; height: 20px; }
+.pillars svg.ico { width: 22px; height: 22px; }
+.step-icon svg.ico { width: 26px; height: 26px; }
+.showcase-arrow svg.ico { width: 32px; height: 32px; }
+.mini-head svg.brand-mark { width: 24px; height: 24px; }
+.verdict-brand svg.brand-mark { width: 26px; height: 26px; }
+
+img { max-width: 100%; height: auto; }
+.hero-media img,
+.hero-photo img,
+.privacy-visual img,
+.watch-visual img { display: block; width: 100%; max-width: 100%; height: auto; }
+
+.hero-grid > *,
+.hero-copy,
+.hero-media,
+.showcase > *,
+.privacy-grid > *,
+.watch > *,
+.split > *,
+.plans > *,
+.pillars > * { min-width: 0; }
